@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoTrack</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                🌿 <span>EcoTrack</span>
+            </div>
+
+            <nav>
+                <button class="nav-item active" id="dashboardNav">Dashboard</button>
+                <button class="nav-item" id="activitiesNav">Activities</button>
+                <button class="nav-item" id="statisticsNav">Statistics</button>
+                <button class="nav-item" id="goalsNav">Goals</button>
+                <button class="nav-item" id="tipsNav">Tips</button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button class="nav-item" id="profileNav">👤 Profile</button>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="top-header">
+
+                <div>
+                    <h1>EcoTrack</h1>
+                    <p>Track your impact. Build a greener future.</p>
+                </div>
+
+                <div class="profile-circle">
+                    P
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard -->
+            <section class="dashboard">
+
+                <div class="dashboard-heading">
+                    <div>
+                        <h2>Your Eco Dashboard</h2>
+                        <p>Here's a snapshot of your environmental impact.</p>
+                    </div>
+
+                    <button class="add-activity">
+                        + Add Activity
+                    </button>
+                </div>
+
+
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span class="stat-icon">🌱</span>
+                        <div>
+                            <p>Activities</p>
+                            <h3>0</h3>
+                            <span>This week's status</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-icon">🌍</span>
+                        <div>
+                            <p>CO₂ Saved</p>
+                            <h3>0 kg</h3>
+                            <span>This month</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-icon">💧</span>
+                        <div>
+                            <p>Water Saved</p>
+                            <h3>0 L</h3>
+                            <span>This month</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-icon">🌳</span>
+                        <div>
+                            <p>Eco Score</p>
+                            <h3>0</h3>
+                            <span>Out of 100</span>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- Dashboard Panels -->
+                <div class="dashboard-grid">
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Impact Overview</h3>
+                                <p>Your environmental progress</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+    <canvas id="impactChart"></canvas>
+</div>
+                    </div>
+
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Recent Activities</h3>
+                                <p>Your latest actions</p>
+                            </div>
+                        </div>
+
+                      <div class="activities-list">
+    <div class="empty-state">
+        <span>🌱</span>
+        <p>No activities recorded yet.</p>
+        <small>Add your first activity to start tracking.</small>
+    </div>
+</div>  
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Activities Section -->
+<section class="page-section activities-page">
+
+    <div class="page-section-header">
+        <div>
+            <h2>Activities</h2>
+            <p>Track and review your environmental activities.</p>
+        </div>
+
+        <button class="add-activity">
+            + Add Activity
+        </button>
+    </div>
+
+    <div class="activities-page-content">
+
+        <div class="activity-summary-grid">
+
+    <div class="activity-summary-card">
+        <span class="summary-icon">🌱</span>
+        <div>
+            <p>Total Activities</p>
+            <h3 id="activitiesTotal">0</h3>
+        </div>
+    </div>
+
+    <div class="activity-summary-card">
+        <span class="summary-icon">🌍</span>
+        <div>
+            <p>Total CO₂ Saved</p>
+            <h3 id="activitiesCO2">0 kg</h3>
+        </div>
+    </div>
+
+    <div class="activity-summary-card">
+        <span class="summary-icon">💧</span>
+        <div>
+            <p>Total Water Saved</p>
+            <h3 id="activitiesWater">0 L</h3>
+        </div>
+    </div>
+
+</div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>All Activities</h3>
+                    <p>Your complete activity history.</p>
+                </div>
+            </div>
+
+<div class="activity-filter-row">
+    <label for="activityFilter">Filter:</label>
+
+    <select id="activityFilter">
+        <option value="all">All Activities</option>
+        <option value="transport">Transportation</option>
+        <option value="energy">Energy</option>
+        <option value="water">Water</option>
+        <option value="waste">Waste</option>
+    </select>
+</div>
+
+            <div class="full-activities-list">
+                <p class="no-activities">
+                    No activities recorded yet.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Statistics Section -->
+<section class="page-section statistics-page">
+
+    <div class="page-section-header">
+        <div>
+            <h2>Statistics</h2>
+            <p>Understand your environmental impact over time.</p>
+        </div>
+    </div>
+
+    <div class="statistics-grid">
+
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>CO₂ Saved</h3>
+                    <p>Your total carbon impact</p>
+                </div>
+            </div>
+
+            <div class="stat-detail">
+                <span id="statisticsCO2">0 kg</span>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Water Saved</h3>
+                    <p>Your total water impact</p>
+                </div>
+            </div>
+
+            <div class="stat-detail">
+                <span id="statisticsWater">0 L</span>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Eco Score</h3>
+                    <p>Your current environmental score</p>
+                </div>
+            </div>
+
+            <div class="stat-detail">
+                <span id="statisticsScore">0</span>
+                <small>out of 100</small>
+            </div>
+        </div>
+
+        <div class="panel statistics-chart-panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Activity Breakdown</h3>
+                    <p>Your activities by type</p>
+                </div>
+            </div>
+
+            <div class="statistics-chart">
+                <canvas id="activityBreakdownChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Goals Section -->
+<section class="page-section goals-page">
+
+    <div class="page-section-header">
+        <div>
+            <h2>Goals</h2>
+            <p>Set targets and track your environmental progress.</p>
+        </div>
+
+        <button class="add-goal" id="createGoalBtn">
+    + Create Goal
+</button>
+    </div>
+
+    <div class="goals-grid" id="goalsGrid">
+
+        <div class="panel goal-card">
+            <div class="goal-card-header">
+                <span class="goal-icon">💧</span>
+
+                <div>
+                    <h3>Save Water</h3>
+                    <p>Reduce water consumption</p>
+                </div>
+            </div>
+
+            <div class="goal-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="activityGoalProgress"></div>
+                </div>
+
+                <div class="goal-progress-text">
+                   <span id="waterGoalCurrent">0 L</span>
+<span>100 L</span>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="panel goal-card">
+            <div class="goal-card-header">
+                <span class="goal-icon">🌱</span>
+
+                <div>
+                    <h3>Track Activities</h3>
+                    <p>Build a consistent eco habit</p>
+                </div>
+            </div>
+
+            <div class="goal-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="waterGoalProgress"></div>
+                </div>
+
+                <div class="goal-progress-text">
+                    <span id="activityGoalCurrent">0 activities</span>
+<span>10 activities</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Tips Section -->
+<section class="page-section tips-page">
+
+    <div class="page-section-header">
+        <div>
+            <h2>Eco Tips</h2>
+            <p>Small changes can make a meaningful difference.</p>
+        </div>
+    </div>
+
+    <div class="tips-grid">
+
+        <div class="panel tip-card">
+            <span class="tip-icon">🚲</span>
+
+            <div>
+                <h3>Choose Greener Transport</h3>
+                <p>
+                    Walk, cycle, or use public transport for shorter
+                    journeys whenever possible.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="panel tip-card">
+            <span class="tip-icon">💧</span>
+
+            <div>
+                <h3>Save Water</h3>
+                <p>
+                    Turn off the tap when it isn't needed and avoid
+                    unnecessary water usage.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="panel tip-card">
+            <span class="tip-icon">⚡</span>
+
+            <div>
+                <h3>Reduce Energy Use</h3>
+                <p>
+                    Switch off lights and appliances when they are
+                    not being used.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="panel tip-card">
+            <span class="tip-icon">♻️</span>
+
+            <div>
+                <h3>Recycle More</h3>
+                <p>
+                    Separate recyclable materials and reduce
+                    unnecessary single-use products.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="panel tip-card">
+            <span class="tip-icon">🌱</span>
+
+            <div>
+                <h3>Build Sustainable Habits</h3>
+                <p>
+                    Focus on small, consistent actions rather than
+                    trying to change everything at once.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="panel tip-card">
+            <span class="tip-icon">🌍</span>
+
+            <div>
+                <h3>Track Your Progress</h3>
+                <p>
+                    Use EcoTrack regularly to understand your habits
+                    and see where you can improve.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Profile Section -->
+<section class="page-section profile-page">
+
+    <div class="page-section-header">
+        <div>
+            <h2>Profile</h2>
+            <p>Your EcoTrack journey and environmental progress.</p>
+        </div>
+    </div>
+
+    <div class="profile-layout">
+
+        <!-- Profile Card -->
+        <div class="panel profile-card">
+
+            <div class="profile-avatar">
+                P
+            </div>
+
+            <h3>Prachi</h3>
+
+            <p class="profile-role">
+                EcoTrack Member
+            </p>
+
+            <div class="profile-divider"></div>
+
+            <div class="profile-info">
+                <div>
+                    <span>Member since</span>
+                    <strong>2026</strong>
+                </div>
+
+                <div>
+                    <span>Activities</span>
+                    <strong id="profileActivities">0</strong>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Progress Card -->
+        <div class="panel profile-progress-card">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Your Environmental Journey</h3>
+                    <p>Keep building sustainable habits.</p>
+                </div>
+            </div>
+
+            <div class="profile-score">
+                <span id="profileScore">0</span>
+                <small>Eco Score</small>
+            </div>
+
+            <div class="profile-progress-bar">
+                <div
+                    class="profile-progress-fill"
+                    id="profileProgress"
+                ></div>
+            </div>
+
+            <p class="profile-progress-text">
+                You're making progress toward a greener lifestyle.
+            </p>
+
+        </div>
+
+
+        <!-- Impact Summary -->
+        <div class="panel profile-impact-card">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Your Impact</h3>
+                    <p>Your current environmental contribution.</p>
+                </div>
+            </div>
+
+            <div class="profile-impact-grid">
+
+                <div>
+                    <span>🌍</span>
+                    <strong id="profileCO2">0 kg</strong>
+                    <small>CO₂ Saved</small>
+                </div>
+
+                <div>
+                    <span>💧</span>
+                    <strong id="profileWater">0 L</strong>
+                    <small>Water Saved</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+        </main>
+
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
